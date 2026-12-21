@@ -13,16 +13,16 @@ const data = home.data;
 
 
 
-<section class="relative flex min-h-[calc(100vh-122px)] flex-col xl:flex-row">
+<section class="hm-banner relative flex min-h-[calc(100vh-122px)] flex-col xl:flex-row">
 
   <!-- Left Side -->
   <div
-    class="rrelative flex h-[calc(100vh-122px)] w-full items-end justify-end bg-cover bg-center xl:w-1/2"
+    class="left-col rrelative flex h-[calc(100vh-122px)] w-full items-end justify-end bg-cover bg-center xl:w-1/2"
     style="background-image: url('/images/job-seeker.jpg');"
   >
     
 
-    <div class="relative z-10 flex w-full justify-end pr-10 pb-10">
+    <div class="relative inner-cont z-10 flex w-full justify-end pr-10 pb-10">
       <div class="max-w-xl text-right">      
         <h1 class="mb-6 text-5xl font-bold leading-[0.9] text-white xl:text-6xl" set:html={data.heroTextLleft}></h1>
         <a
@@ -38,12 +38,12 @@ const data = home.data;
 
   <!-- Right Side -->
   <div
-    class="relative flex w-full items-end bg-cover bg-center xl:w-1/2"
+    class="relative right-col flex w-full items-end bg-cover bg-center xl:w-1/2"
     style="background-image: url('/images/employer.jpg');"
   >
     
 
-    <div class="relative  flex z-10 w-full pl-10 pb-10 lg:pr-16 xl:pr-24">
+    <div class="relative inner-cont flex z-10 w-full pl-10 pb-10 lg:pr-16 xl:pr-24">
       <div class=" max-w-xl">
 
         

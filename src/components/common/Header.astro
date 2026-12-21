@@ -1,6 +1,7 @@
+
 ---
 const navItems = [
-  { title: "Job Seekers", href: "job-seekers" },
+  { title: "Job Seekers", href: "/job-seekers" },
   { title: "Employers", href: "/about" },
   { title: "Industry Solutions", href: "/employers" },
   { title: "Knowledge Centre", href: "/job-seekers" },
@@ -12,48 +13,73 @@ const current = Astro.url.pathname;
 ---
 
 <header
-  class="sticky top-0 left-0 z-50 w-full bg-white shadow-sm pt-[9px] pb-[18px]"
+  class="header-sec sticky top-0 left-0 z-50 w-full bg-white shadow-sm pt-[9px] pb-[18px]"
 >
-  <div class="px-5 lg:px-10 xl:px-20">
+  <div class="inner-row px-5 lg:px-10 xl:px-20">
     <div class="flex h-24 items-center justify-between">
 
-    <!-- Logo -->
-    <a href="/" class="shrink-0">
-      <img
-        src="/images/logo.jpg"
-        alt="Winters Technical Staffing"
-        class="h-[97] w-auto"
-      />
-    </a>
+      <!-- Logo -->
+      <a href="/" class="shrink-0 left-logo">
+        <img
+          src="/images/logo.jpg"
+          alt="Winters Technical Staffing"
+          class="h-[97px] w-auto"
+        />
+      </a>
 
-    <!-- Desktop Menu -->
-    <nav class="hidden xl:flex items-center">
+      <!-- Desktop Menu -->
+      <nav class="hidden min-[1101px]:flex items-center">
 
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class={`nav-link relative flex h-33 pt-[8px] items-center px-5 text-[19px] font-bold uppercase transition-all duration-300 ${
+                current === item.href
+                  ? "bg-[#FABF01] !text-black"
+                  : "!text-[#116081] hover:bg-[#FABF01] hover:!text-black"
+              }`}
+            >
+              {item.title}
+            </a>
+          ))
+        }
+
+      </nav>
+
+      <!-- Hamburger Button -->
+      <button
+        id="menu-btn"
+        class="min-[1101px]:hidden text-3xl text-[#116081] humburger-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+    </div>
+
+    <!-- Mobile Menu -->
+    <nav
+      id="mobile-menu"
+      class="hidden min-[1101px]:hidden flex-col mt-4 border-t border-gray-200"
+    >
       {
         navItems.map((item) => (
-         <a
-  href={item.href}
-  class={`nav-link relative flex h-33 pt-[8px] items-center px-5 text-[19px] font-bold uppercase transition-all duration-300 hover:bg-[#0D6EFD] ${
-    current === item.href 
-    ? "bg-[#FABF01] !text-black hover:bg-[#FABF01] hover:!text-black" 
-    : "!text-[#116081] hover:bg-[#FABF01] hover:!text-black active:bg-[#FABF01] active:!text-black"
-  }`}
->
-  {item.title}
-</a>
-
+          <a
+            href={item.href}
+            class={`block px-4 py-3 text-[16px] font-bold uppercase border-b border-gray-200 transition-all duration-300 ${
+              current === item.href
+                ? "bg-[#FABF01] text-black"
+                : "text-[#116081] hover:bg-[#FABF01] hover:text-black"
+            }`}
+          >
+            {item.title}
+          </a>
         ))
       }
-
     </nav>
 
-   <!-- Mobile -->
-
-    <button class="xl:hidden text-3xl">
-      ☰
-    </button>
-
-  </div>
   </div>
 </header>
 
@@ -63,5 +89,10 @@ const current = Astro.url.pathname;
 
   btn?.addEventListener("click", () => {
     menu?.classList.toggle("hidden");
+
+    const isOpen = !menu?.classList.contains("hidden");
+
+    btn.setAttribute("aria-expanded", String(isOpen));
+    btn.innerHTML = isOpen ? "&times;" : "☰";
   });
 </script>
